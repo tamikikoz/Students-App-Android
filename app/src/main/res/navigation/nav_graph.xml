@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/studentsListFragment">
+    <fragment
+        android:id="@+id/studentsListFragment"
+        android:name="com.study.studentsapp.StudentsListFragment"
+        android:label="Students List"
+        tools:layout="@layout/fragment_students_list" />
+    <fragment
+        android:id="@+id/addStudentFragment"
+        android:name="com.study.studentsapp.AddStudentFragment"
+        android:label="New Student"
+        tools:layout="@layout/fragment_add_student" />
+    <action android:id="@+id/action_global_addStudentFragment" app:destination="@id/addStudentFragment" />
+</navigation>
