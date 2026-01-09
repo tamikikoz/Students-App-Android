@@ -1,40 +1,45 @@
 package com.study.studentsapp
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.TextView
-import com.study.studentsapp.databinding.FragmentAddStudentBinding
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.navigation.NavController
+import androidx.navigation.NavDestination
 import androidx.navigation.findNavController
+import com.study.studentsapp.databinding.ActivityAddStudentBinding
 import com.study.studentsapp.models.Student
 import com.study.studentsapp.models.StudentsList
-import kotlin.collections.set
 
-class AddStudentFragment : Fragment() {
-
-    private var binding: FragmentAddStudentBinding? = null
+class AddStudentActivity : AppCompatActivity() {
+    private var binding: ActivityAddStudentBinding? = null
     private val labels = listOf("Name", "Id", "Phone", "Address")
     private val inputs = mutableMapOf<String, EditText>()
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        binding = FragmentAddStudentBinding.inflate(layoutInflater, container, false)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+
+        binding = ActivityAddStudentBinding.inflate(layoutInflater)
+        setContentView(binding?.root)
         setupView()
 
-        return binding?.root
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    private fun setupView() {
         val fieldsContainer = binding?.fieldsContainer
-        val inflater = LayoutInflater.from(requireContext())
+        val inflater = layoutInflater
 
         labels.forEach { label ->
-            val item = inflater.inflate(R.layout.item_field, fieldsContainer, false)
+            val item = inflater.inflate(R.layout.form_item_field, fieldsContainer, false)
             val labelView = item.findViewById<TextView>(R.id.field_label)
             val inputView = item.findViewById<EditText>(R.id.field_input)
 
@@ -42,9 +47,7 @@ class AddStudentFragment : Fragment() {
             inputs[label] = inputView
             fieldsContainer?.addView(item)
         }
-    }
 
-    private fun setupView() {
         binding?.cancelButton?.setOnClickListener {
             it.findNavController().popBackStack()
         }
@@ -66,10 +69,19 @@ class AddStudentFragment : Fragment() {
                 )
                 StudentsList.shared.students.add(student)
 
-                inputs.values.forEach { it.text?.clear() }
-                binding?.checkbox?.isChecked = false
-
-                view.findNavController().popBackStack()
+                val nav = view.findNavController()
+                val startDestinationId = nav.currentDestination?.id
+                val listener = object : NavController.OnDestinationChangedListener {
+                    override fun onDestinationChanged(controller: NavController, destination: NavDestination, arguments: Bundle?) {
+                        if (destination.id != startDestinationId) {
+                            inputs.values.forEach { it.text?.clear() }
+                            binding?.checkbox?.isChecked = false
+                            controller.removeOnDestinationChangedListener(this)
+                        }
+                    }
+                }
+                nav.addOnDestinationChangedListener(listener)
+                nav.popBackStack()
             } else {
                 var firstEmpty: EditText? = null
                 labels.forEach { label ->

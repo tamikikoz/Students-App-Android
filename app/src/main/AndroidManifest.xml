@@ -13,6 +13,15 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.StudentsApp">
         <activity
+            android:name=".AddStudentActivity"
+            android:exported="false" />
+        <activity
+            android:name=".StudentsRecyclerViewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".StudentsListActivity"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>

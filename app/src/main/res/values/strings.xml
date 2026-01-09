@@ -6,4 +6,5 @@
     <string name="image_avatar">user_avatar</string>
     <string name="error_required">Required</string>
     <string name="fill_all_fields">Please fill all fields</string>
+    <string name="student_button_description">add student button description</string>
 </resources>
