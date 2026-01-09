@@ -7,9 +7,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.navigation.NavController
-import androidx.navigation.NavDestination
-import androidx.navigation.findNavController
 import com.study.studentsapp.databinding.ActivityAddStudentBinding
 import com.study.studentsapp.models.Student
 import com.study.studentsapp.models.StudentsList
@@ -18,6 +15,7 @@ class AddStudentActivity : AppCompatActivity() {
     private var binding: ActivityAddStudentBinding? = null
     private val labels = listOf("Name", "Id", "Phone", "Address")
     private val inputs = mutableMapOf<String, EditText>()
+    private val title = "New Students"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,6 +23,9 @@ class AddStudentActivity : AppCompatActivity() {
 
         binding = ActivityAddStudentBinding.inflate(layoutInflater)
         setContentView(binding?.root)
+        supportActionBar?.title = title
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
         setupView()
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -32,6 +33,11 @@ class AddStudentActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        onBackPressedDispatcher.onBackPressed()
+        return true
     }
 
     private fun setupView() {
@@ -49,10 +55,10 @@ class AddStudentActivity : AppCompatActivity() {
         }
 
         binding?.cancelButton?.setOnClickListener {
-            it.findNavController().popBackStack()
+            onBackPressedDispatcher.onBackPressed()
         }
 
-        binding?.saveStudentButton?.setOnClickListener { view ->
+        binding?.saveStudentButton?.setOnClickListener {
             val data = labels.associateWith { label ->
                 inputs[label]?.text?.toString().orEmpty().trim()
             }
@@ -69,19 +75,11 @@ class AddStudentActivity : AppCompatActivity() {
                 )
                 StudentsList.shared.students.add(student)
 
-                val nav = view.findNavController()
-                val startDestinationId = nav.currentDestination?.id
-                val listener = object : NavController.OnDestinationChangedListener {
-                    override fun onDestinationChanged(controller: NavController, destination: NavDestination, arguments: Bundle?) {
-                        if (destination.id != startDestinationId) {
-                            inputs.values.forEach { it.text?.clear() }
-                            binding?.checkbox?.isChecked = false
-                            controller.removeOnDestinationChangedListener(this)
-                        }
-                    }
-                }
-                nav.addOnDestinationChangedListener(listener)
-                nav.popBackStack()
+                inputs.values.forEach { it.text?.clear() }
+                binding?.checkbox?.isChecked = false
+
+                setResult(RESULT_OK)
+                onBackPressedDispatcher.onBackPressed()
             } else {
                 var firstEmpty: EditText? = null
                 labels.forEach { label ->
