@@ -2,6 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="button_bg">#D3D3D3</color>
-    <color name="button_text">#212121</color>
+    <color name="button_bg">#1052E7</color>
+    <color name="button_text">#F6FDFC</color>
+    <color name="light_blue_600">#FF039BE5</color>
+    <color name="light_blue_900">#FF01579B</color>
+    <color name="light_blue_A200">#FF40C4FF</color>
+    <color name="light_blue_A400">#FF00B0FF</color>
+    <color name="black_overlay">#66000000</color>
+    <color name="divider">#C5CACA</color>
 </resources>

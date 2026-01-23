@@ -8,12 +8,13 @@ import com.study.studentsapp.models.Student
 
 class StudentsAdapter(
     private var students: List<Student>,
-): RecyclerView.Adapter<StudentRowViewHolder>() {
+) : RecyclerView.Adapter<StudentRowViewHolder>() {
     override fun getItemCount(): Int = students.size
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): StudentRowViewHolder {
-        val inflator = LayoutInflater.from(parent.context)
-        val binding = StudentRowLayoutBinding.inflate(inflator, parent, false)
+        val inflater = LayoutInflater.from(parent.context)
+        val binding = StudentRowLayoutBinding.inflate(inflater, parent, false)
+
         return StudentRowViewHolder(binding = binding)
     }
 
