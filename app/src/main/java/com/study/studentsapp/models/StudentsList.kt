@@ -11,7 +11,9 @@ class StudentsList private constructor() {
                 id = "ID${1000 + i}",
                 phone = "Phone $i",
                 address = "Address $i",
-                isChecked = false
+                isChecked = false,
+                birthDate = "06/11/2003",
+                birthTime = "12:00"
             )
             students.add(student)
         }

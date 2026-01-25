@@ -8,7 +8,6 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.study.studentsapp.databinding.FragmentStudentsListBinding
 import com.study.studentsapp.models.StudentsList
-import androidx.navigation.findNavController
 
 class StudentsListFragment : Fragment() {
     private var binding: FragmentStudentsListBinding? = null
@@ -18,12 +17,6 @@ class StudentsListFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         binding = FragmentStudentsListBinding.inflate(layoutInflater, container, false)
-        
-        binding?.let { binding ->
-            binding.addStudentButton.setOnClickListener { view ->
-                view.findNavController().navigate(R.id.action_global_addStudentFragment)
-            }
-        }
 
         setupRecyclerView()
         return binding?.root

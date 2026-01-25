@@ -2,6 +2,7 @@
     <string name="app_name">StudentsApp</string>
     <string name="save">SAVE</string>
     <string name="cancel">CANCEL</string>
+    <string name="add_title">Add</string>
     <string name="checked">checked</string>
     <string name="image_avatar">user_avatar</string>
     <string name="error_required">Required</string>

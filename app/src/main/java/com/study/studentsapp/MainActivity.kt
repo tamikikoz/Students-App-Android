@@ -1,6 +1,8 @@
 package com.study.studentsapp
 
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -15,12 +17,15 @@ class MainActivity : AppCompatActivity() {
     private var binding: ActivityMainBinding? = null
     private var navController: NavController? = null
 
+    private val destinationChangeListener = NavController.OnDestinationChangedListener { _, destination, _ ->
+        invalidateOptionsMenu()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
         binding = ActivityMainBinding.inflate(layoutInflater)
-
         setContentView(binding?.root)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -36,10 +41,42 @@ class MainActivity : AppCompatActivity() {
         navController = navHost?.navController
         navController?.let {
             NavigationUI.setupActionBarWithNavController(this, it)
+            it.addOnDestinationChangedListener(destinationChangeListener)
         }
     }
 
-    override fun onSupportNavigateUp(): Boolean {
-        return navController?.navigateUp() ?: super.onSupportNavigateUp()
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        super.onCreateOptionsMenu(menu)
+        menuInflater.inflate(R.menu.menu, menu)
+
+        return true
+    }
+
+    override fun onPrepareOptionsMenu(menu: Menu?): Boolean {
+        val menuItem = menu?.findItem(R.id.main_menu_add)
+        val currentDestinationId = navController?.currentDestination?.id
+        menuItem?.isVisible = (currentDestinationId != R.id.addStudentFragment)
+
+        return super.onPrepareOptionsMenu(menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            android.R.id.home -> {
+                navController?.popBackStack()
+                true
+            }
+            R.id.main_menu_add -> {
+                navController?.navigate(R.id.action_global_addStudentFragment)
+                return true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        navController?.removeOnDestinationChangedListener(destinationChangeListener)
+        binding = null
     }
 }

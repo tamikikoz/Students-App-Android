@@ -6,4 +6,6 @@ data class Student(
     val phone: String,
     var address: String,
     var isChecked: Boolean,
+    var birthDate: String,
+    var birthTime: String
 )
