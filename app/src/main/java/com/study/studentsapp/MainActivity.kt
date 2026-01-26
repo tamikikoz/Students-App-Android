@@ -41,7 +41,7 @@ class MainActivity : AppCompatActivity() {
         val layout = LinearLayoutManager(this)
         binding?.recyclerView?.layoutManager = layout
         binding?.recyclerView?.setHasFixedSize(true)
-
+        binding?.recyclerView?.addDefaultDivider()
         adapter = StudentsAdapter(StudentsList.shared.students)
         binding?.recyclerView?.adapter = adapter
 
@@ -56,5 +56,6 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         supportActionBar?.title = title
+        adapter?.notifyDataSetChanged()
     }
 }

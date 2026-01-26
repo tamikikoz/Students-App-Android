@@ -10,12 +10,12 @@ import androidx.core.view.WindowInsetsCompat
 import com.study.studentsapp.databinding.ActivityAddStudentBinding
 import com.study.studentsapp.models.Student
 import com.study.studentsapp.models.StudentsList
+import com.study.studentsapp.utils.Constants
 
 class AddStudentActivity : AppCompatActivity() {
     private var binding: ActivityAddStudentBinding? = null
-    private val labels = listOf("Name", "Id", "Phone", "Address")
     private val inputs = mutableMapOf<String, EditText>()
-    private val title = "New Students"
+    private val title = "New Student"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,7 +44,7 @@ class AddStudentActivity : AppCompatActivity() {
         val fieldsContainer = binding?.fieldsContainer
         val inflater = layoutInflater
 
-        labels.forEach { label ->
+        Constants.LABELS.forEach { label ->
             val item = inflater.inflate(R.layout.form_item_field, fieldsContainer, false)
             val labelView = item.findViewById<TextView>(R.id.field_label)
             val inputView = item.findViewById<EditText>(R.id.field_input)
@@ -59,7 +59,7 @@ class AddStudentActivity : AppCompatActivity() {
         }
 
         binding?.saveStudentButton?.setOnClickListener {
-            val data = labels.associateWith { label ->
+            val data = Constants.LABELS.associateWith { label ->
                 inputs[label]?.text?.toString().orEmpty().trim()
             }
 
@@ -82,7 +82,7 @@ class AddStudentActivity : AppCompatActivity() {
                 onBackPressedDispatcher.onBackPressed()
             } else {
                 var firstEmpty: EditText? = null
-                labels.forEach { label ->
+                Constants.LABELS.forEach { label ->
                     val value = data[label].orEmpty()
                     val input = inputs[label]
                     if (value.isEmpty()) {
