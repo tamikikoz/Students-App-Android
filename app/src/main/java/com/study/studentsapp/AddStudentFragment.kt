@@ -16,11 +16,11 @@ import java.util.Calendar
 import java.util.Locale
 import kotlin.collections.set
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.study.studentsapp.utils.Constants
 
 class AddStudentFragment : Fragment(), DatePickerFragment.OnDateSelectedListener, TimePickerFragment.OnTimeSelectedListener {
 
     private var binding: FragmentAddStudentBinding? = null
-    private val labels = listOf("Name", "Id", "Phone", "Address", "Birth Date", "Birth Time")
     private val inputs = mutableMapOf<String, EditText>()
     private val calendar = Calendar.getInstance()
 
@@ -36,7 +36,7 @@ class AddStudentFragment : Fragment(), DatePickerFragment.OnDateSelectedListener
         val fieldsContainer = binding?.fieldsContainer
         val inflater = LayoutInflater.from(requireContext())
 
-        labels.forEach { label ->
+        Constants.LABELS.forEach { label ->
             val item = inflater.inflate(R.layout.item_field, fieldsContainer, false)
             val labelView = item.findViewById<TextView>(R.id.field_label)
             val inputView = item.findViewById<EditText>(R.id.field_input)
@@ -68,7 +68,7 @@ class AddStudentFragment : Fragment(), DatePickerFragment.OnDateSelectedListener
         }
 
         binding?.saveStudentButton?.setOnClickListener { view ->
-            val data = labels.associateWith { label ->
+            val data = Constants.LABELS.associateWith { label ->
                 inputs[label]?.text?.toString().orEmpty().trim()
             }
 
@@ -99,7 +99,7 @@ class AddStudentFragment : Fragment(), DatePickerFragment.OnDateSelectedListener
                     .show()
             } else {
                 var firstEmpty: EditText? = null
-                labels.forEach { label ->
+                Constants.LABELS.forEach { label ->
                     val value = data[label].orEmpty()
                     val input = inputs[label]
                     if (value.isEmpty()) {

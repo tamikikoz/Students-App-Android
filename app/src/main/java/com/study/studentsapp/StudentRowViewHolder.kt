@@ -1,8 +1,10 @@
 package com.study.studentsapp
 
+import android.content.Intent
 import androidx.recyclerview.widget.RecyclerView
 import com.study.studentsapp.databinding.StudentRowLayoutBinding
 import com.study.studentsapp.models.Student
+import com.study.studentsapp.utils.Constants
 
 class StudentRowViewHolder(
     private val binding: StudentRowLayoutBinding
@@ -15,6 +17,19 @@ class StudentRowViewHolder(
                 student?.isChecked = binding.checkbox.isChecked
             }
         }
+
+//        binding.root.setOnClickListener {
+//            val position = bindingAdapterPosition
+//
+//            if (position != RecyclerView.NO_POSITION) {
+//                val context = binding.root.context
+//                val intent = Intent(context, StudentDetailsActivity::class.java).apply {
+//                    putExtra(Constants.STUDENT_POSITION, position)
+//                }
+//
+//                context.startActivity(intent)
+//            }
+//        }
     }
 
     fun bind(student: Student, position: Int) {
