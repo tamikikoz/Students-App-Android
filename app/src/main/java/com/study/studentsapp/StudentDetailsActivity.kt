@@ -1,6 +1,5 @@
 package com.study.studentsapp
 
-import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
 import android.widget.TextView
@@ -53,7 +52,6 @@ class StudentDetailsActivity : AppCompatActivity() {
         }
     }
 
-    @SuppressLint("SetTextI18n")
     private fun setupView() {
         val fieldsContainer = binding?.fieldsContainer
         val inflater = layoutInflater
@@ -63,8 +61,9 @@ class StudentDetailsActivity : AppCompatActivity() {
             val item = inflater.inflate(R.layout.detail_item_field, fieldsContainer, false)
             val labelView = item.findViewById<TextView>(R.id.field_label)
             val valueView = item.findViewById<TextView>(R.id.field_value)
+            val labelPrefix = "$label:"
 
-            labelView.text = "$label:"
+            labelView.text = labelPrefix
             valueView.text = student.getValueByLabel(label)
 
             fieldsContainer?.addView(item)
