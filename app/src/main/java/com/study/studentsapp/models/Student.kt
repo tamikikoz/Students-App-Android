@@ -9,3 +9,13 @@ data class Student(
     var birthDate: String,
     var birthTime: String
 )
+
+fun Student.getValueByLabel(label: String): String = when (label) {
+    "Name" -> this.name
+    "Id" -> this.id
+    "Phone" -> this.phone
+    "Address" -> this.address
+    "Birth Date" -> this.birthDate
+    "Birth Time" -> this.birthTime
+    else -> ""
+}

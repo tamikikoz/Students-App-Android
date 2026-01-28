@@ -1,14 +1,14 @@
 package com.study.studentsapp
 
-import android.content.Intent
+import android.os.Bundle
+import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import com.study.studentsapp.databinding.StudentRowLayoutBinding
 import com.study.studentsapp.models.Student
-import com.study.studentsapp.utils.Constants
 
 class StudentRowViewHolder(
     private val binding: StudentRowLayoutBinding
-): RecyclerView.ViewHolder(binding.root) {
+) : RecyclerView.ViewHolder(binding.root) {
     private var student: Student? = null
 
     init {
@@ -18,18 +18,20 @@ class StudentRowViewHolder(
             }
         }
 
-//        binding.root.setOnClickListener {
-//            val position = bindingAdapterPosition
-//
-//            if (position != RecyclerView.NO_POSITION) {
-//                val context = binding.root.context
-//                val intent = Intent(context, StudentDetailsActivity::class.java).apply {
-//                    putExtra(Constants.STUDENT_POSITION, position)
-//                }
-//
-//                context.startActivity(intent)
-//            }
-//        }
+        binding.root.setOnClickListener { view ->
+            val currentId = student?.id
+
+            if (currentId != null) {
+                val bundle = Bundle().apply {
+                    putString("studentId", currentId)
+                }
+
+                view.findNavController().navigate(
+                    R.id.action_studentsListFragment_to_studentDetailsFragment,
+                    bundle
+                )
+            }
+        }
     }
 
     fun bind(student: Student, position: Int) {

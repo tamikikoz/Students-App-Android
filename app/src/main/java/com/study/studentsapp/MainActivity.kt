@@ -17,9 +17,10 @@ class MainActivity : AppCompatActivity() {
     private var binding: ActivityMainBinding? = null
     private var navController: NavController? = null
 
-    private val destinationChangeListener = NavController.OnDestinationChangedListener { _, destination, _ ->
-        invalidateOptionsMenu()
-    }
+    private val destinationChangeListener =
+        NavController.OnDestinationChangedListener { _, destination, _ ->
+            invalidateOptionsMenu()
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,9 +54,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onPrepareOptionsMenu(menu: Menu?): Boolean {
-        val menuItem = menu?.findItem(R.id.main_menu_add)
+        val addMenuItem = menu?.findItem(R.id.main_menu_add)
+        val editMenuItem = menu?.findItem(R.id.main_menu_edit)
         val currentDestinationId = navController?.currentDestination?.id
-        menuItem?.isVisible = (currentDestinationId != R.id.addStudentFragment)
+
+        addMenuItem?.isVisible = (currentDestinationId == R.id.studentsListFragment)
+
+        editMenuItem?.isVisible = (currentDestinationId == R.id.studentDetailsFragment)
 
         return super.onPrepareOptionsMenu(menu)
     }
@@ -66,16 +71,19 @@ class MainActivity : AppCompatActivity() {
                 navController?.popBackStack()
                 true
             }
+
             R.id.main_menu_add -> {
                 navController?.navigate(R.id.action_global_addStudentFragment)
-                return true
+                true
             }
+
             else -> super.onOptionsItemSelected(item)
         }
     }
 
     override fun onDestroy() {
         super.onDestroy()
+
         navController?.removeOnDestinationChangedListener(destinationChangeListener)
         binding = null
     }
