@@ -1,12 +1,90 @@
 package com.study.studentsapp
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import android.view.Menu
+import android.view.MenuItem
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.navigation.NavController
+import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.ui.NavigationUI
+import com.study.studentsapp.databinding.ActivityMainBinding
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
+
+    private var binding: ActivityMainBinding? = null
+    private var navController: NavController? = null
+
+    private val destinationChangeListener =
+        NavController.OnDestinationChangedListener { _, destination, _ ->
+            invalidateOptionsMenu()
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding?.root)
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+        setupTopBar()
+    }
+
+    private fun setupTopBar() {
+        val navHost = supportFragmentManager.findFragmentById(R.id.mainNavHost) as? NavHostFragment
+        navController = navHost?.navController
+        navController?.let {
+            NavigationUI.setupActionBarWithNavController(this, it)
+            it.addOnDestinationChangedListener(destinationChangeListener)
+        }
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        super.onCreateOptionsMenu(menu)
+        menuInflater.inflate(R.menu.menu, menu)
+
+        return true
+    }
+
+    override fun onPrepareOptionsMenu(menu: Menu?): Boolean {
+        val addMenuItem = menu?.findItem(R.id.main_menu_add)
+        val editMenuItem = menu?.findItem(R.id.main_menu_edit)
+        val currentDestinationId = navController?.currentDestination?.id
+
+        addMenuItem?.isVisible = (currentDestinationId == R.id.studentsListFragment)
+
+        editMenuItem?.isVisible = (currentDestinationId == R.id.studentDetailsFragment)
+
+        return super.onPrepareOptionsMenu(menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            android.R.id.home -> {
+                navController?.popBackStack()
+                true
+            }
+
+            R.id.main_menu_add -> {
+                navController?.navigate(R.id.action_global_addStudentFragment)
+                true
+            }
+
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+
+        navController?.removeOnDestinationChangedListener(destinationChangeListener)
+        binding = null
     }
 }
